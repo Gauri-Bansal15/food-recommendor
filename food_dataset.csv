@@ -1,0 +1,146 @@
+name,category,cuisine,calories,protein,carbs,fat,fiber,veg,spicy,sweet,tags
+Paneer Butter Masala,Main Course,Indian,380,18,22,24,3,1,1,0,dairy creamy rich curry
+Dal Makhani,Main Course,Indian,310,14,35,12,8,1,1,0,lentil protein healthy comfort
+Chole Bhature,Main Course,Indian,520,16,68,20,9,1,1,0,chickpea fried spicy street food
+Palak Paneer,Main Course,Indian,290,16,18,18,5,1,0,0,spinach healthy iron cottage cheese
+Aloo Gobi,Main Course,Indian,210,6,32,8,6,1,1,0,potato cauliflower dry sabzi
+Rajma Chawal,Main Course,Indian,420,18,72,6,12,1,0,0,kidney bean rice comfort protein
+Biryani,Main Course,Indian,480,22,65,14,4,0,1,0,rice aromatic basmati meat spice
+Butter Chicken,Main Course,Indian,360,28,18,20,2,0,1,0,chicken creamy tomato curry rich
+Masala Dosa,Breakfast,South Indian,280,8,48,8,4,1,1,0,crispy fermented rice lentil
+Idli Sambar,Breakfast,South Indian,180,7,34,2,5,1,0,0,steamed healthy light protein
+Pav Bhaji,Street Food,Indian,410,10,58,16,7,1,1,0,mashed vegetable butter street
+Vada Pav,Street Food,Indian,320,8,45,12,3,1,1,0,potato fritter bread street snack
+Samosa,Snack,Indian,280,5,35,14,3,1,1,0,fried pastry potato crispy tea time
+Poha,Breakfast,Indian,220,5,42,5,3,1,0,0,flattened rice light breakfast quick
+Upma,Breakfast,South Indian,200,6,36,6,4,1,0,0,semolina healthy light savory
+Khichdi,Main Course,Indian,260,10,48,5,6,1,0,0,rice lentil comfort sick healthy simple
+Raita,Side Dish,Indian,90,5,10,3,1,1,0,0,yogurt cooling side accompaniment
+Gulab Jamun,Dessert,Indian,280,4,48,9,1,1,0,1,sweet syrup milk solid dessert festive
+Kheer,Dessert,Indian,220,6,38,6,1,1,0,1,rice pudding milk sweet creamy dessert
+Jalebi,Dessert,Indian,350,3,72,8,1,1,0,1,crispy fried sweet syrup festive
+Lassi,Beverage,Indian,180,6,28,5,0,1,0,1,yogurt drink sweet cooling refreshing
+Mango Lassi,Beverage,Indian,210,5,38,4,1,1,0,1,mango yogurt sweet tropical drink
+Chai,Beverage,Indian,80,2,12,3,0,1,1,0,tea milk spiced ginger cardamom
+Caesar Salad,Salad,Continental,250,10,18,16,3,0,0,0,lettuce crouton parmesan healthy light
+Greek Salad,Salad,Continental,180,5,14,12,3,1,0,0,olive feta cucumber tomato healthy
+Pasta Arrabiata,Main Course,Italian,380,12,62,10,4,1,1,0,pasta tomato spicy Italian
+Margherita Pizza,Main Course,Italian,480,18,62,18,3,1,0,0,cheese tomato basil Italian baked
+Pasta Alfredo,Main Course,Italian,520,16,65,22,3,0,0,0,creamy pasta cheese rich comfort
+Veggie Burger,Fast Food,American,420,14,52,18,5,1,0,0,burger patty grilled sandwich
+Grilled Chicken Salad,Salad,Continental,280,32,12,10,4,0,0,0,protein lean healthy grilled
+Egg Fried Rice,Main Course,Chinese,380,14,55,12,3,0,1,0,egg rice wok quick Asian
+Hakka Noodles,Main Course,Chinese,360,10,58,10,4,1,1,0,noodles Asian stir fry vegetable
+Spring Rolls,Snack,Chinese,220,6,28,10,3,1,0,0,crispy vegetable fried Chinese snack
+Momos,Snack,Tibetan,240,10,34,6,3,1,1,0,dumpling steamed spicy chutney
+Tom Yum Soup,Soup,Thai,120,8,12,4,2,0,1,0,spicy sour Thai lemongrass mushroom
+Smoothie Bowl,Breakfast,Healthy,290,8,52,6,7,1,0,1,fruit healthy colorful fresh antioxidant
+Oatmeal,Breakfast,Healthy,180,6,32,4,5,1,0,0,fiber healthy filling morning wholesome
+Avocado Toast,Breakfast,Continental,280,8,28,16,6,1,0,0,healthy fat fiber trendy brunch
+Fruit Salad,Snack,Healthy,140,2,34,1,5,1,0,1,fresh vitamins colorful light
+Sprout Salad,Salad,Healthy,160,10,24,2,6,1,0,0,protein fiber healthy raw nutrition
+Tandoori Chicken,Main Course,Indian,320,38,8,14,2,0,1,0,grilled smoky chicken protein tandoor
+Paneer Tikka,Snack,Indian,290,20,12,18,2,1,1,0,grilled cottage cheese starter appetizer
+Bhindi Masala,Main Course,Indian,180,5,20,10,6,1,1,0,okra sabzi dry spicy vegetable
+Aloo Paratha,Breakfast,Indian,340,8,52,12,4,1,1,0,stuffed flatbread potato butter breakfast
+Methi Thepla,Breakfast,Indian,200,6,30,7,5,1,0,0,fenugreek flatbread healthy Gujarati
+Dhokla,Snack,Indian,160,7,26,4,3,1,0,0,steamed fermented chickpea light Gujarati
+Rava Idli,Breakfast,South Indian,190,6,32,5,3,1,0,0,semolina steamed quick light
+Medu Vada,Snack,South Indian,220,8,28,9,4,1,1,0,lentil donut fried crispy sambar
+Uttapam,Breakfast,South Indian,230,7,38,6,4,1,0,0,thick pancake vegetable toppings
+Pesarattu,Breakfast,South Indian,210,10,32,5,5,1,0,0,green moong crepe healthy protein
+Rasam,Soup,South Indian,60,2,10,2,2,1,1,0,tamarind pepper soup digestive light
+Bisi Bele Bath,Main Course,South Indian,380,12,58,10,8,1,1,0,rice lentil vegetable spicy Karnataka
+Appam,Breakfast,South Indian,180,5,34,3,2,1,0,0,fermented rice coconut milk Kerala
+Puttu,Breakfast,South Indian,220,5,42,4,3,1,0,0,steamed rice coconut Kerala breakfast
+Fish Curry,Main Course,South Indian,310,28,14,16,3,0,1,0,coastal seafood coconut tangy
+Prawn Masala,Main Course,Indian,290,26,12,16,2,0,1,0,seafood spicy tomato protein
+Mutton Rogan Josh,Main Course,Indian,420,32,14,28,3,0,1,0,lamb slow cooked aromatic Kashmiri
+Keema Pav,Street Food,Indian,460,28,42,20,4,0,1,0,minced meat bread street Mumbai
+Egg Bhurji,Breakfast,Indian,220,14,8,14,1,0,1,0,scrambled egg spicy onion tomato
+Halwa,Dessert,Indian,310,4,50,12,2,1,0,1,semolina sweet ghee festive warm
+Barfi,Dessert,Indian,340,8,48,14,1,1,0,1,milk sweet dense fudge festive
+Rasgulla,Dessert,Indian,180,5,36,2,0,1,0,1,cottage cheese syrup Bengali soft sweet
+Payasam,Dessert,South Indian,250,5,44,8,2,1,0,1,vermicelli milk sweet Kerala dessert
+Banana Chips,Snack,South Indian,340,2,48,16,4,1,0,0,crispy fried Kerala snack banana
+Murukku,Snack,South Indian,280,5,38,12,3,1,0,0,rice flour fried crispy savory spiral
+Chaat,Street Food,Indian,280,8,42,10,5,1,1,0,tangy crispy chutney street snack
+Dahi Puri,Street Food,Indian,260,7,38,8,4,1,0,0,yogurt crispy tangy chaat street
+Pani Puri,Street Food,Indian,180,4,30,5,3,1,1,0,crispy hollow spicy tangy street
+Aloo Tikki,Street Food,Indian,240,5,36,9,4,1,1,0,potato patty shallow fried chaat
+Kathi Roll,Street Food,Indian,380,18,48,14,4,0,1,0,wrap paratha filling egg chicken
+Lasagna,Main Course,Italian,480,22,52,22,4,0,0,0,layered pasta cheese bechamel baked
+Risotto,Main Course,Italian,420,12,62,14,3,1,0,0,creamy rice Italian parmesan arborio
+Tiramisu,Dessert,Italian,380,7,42,20,1,0,0,1,coffee mascarpone dessert Italian layered
+Panna Cotta,Dessert,Italian,280,5,32,16,0,1,0,1,cream dessert Italian wobbly sweet
+Bruschetta,Snack,Italian,200,6,28,8,3,1,0,0,tomato basil bread Italian appetizer
+Minestrone Soup,Soup,Italian,160,7,24,5,6,1,0,0,vegetable bean Italian soup hearty
+Garlic Bread,Snack,Italian,260,6,36,11,2,1,0,0,toasted bread garlic butter Italian
+Sushi,Main Course,Japanese,320,14,52,6,3,0,0,0,rice fish Japanese raw vinegar
+Ramen,Soup,Japanese,420,18,55,14,3,0,1,0,noodle broth Japanese pork egg
+Tempura,Snack,Japanese,300,10,34,14,2,0,0,0,battered fried seafood vegetable Japanese
+Miso Soup,Soup,Japanese,60,4,8,2,2,1,0,0,fermented soybean tofu Japanese light
+Edamame,Snack,Japanese,120,10,10,5,5,1,0,0,soybean steamed protein healthy Japanese
+Pad Thai,Main Course,Thai,420,18,58,14,4,0,1,0,noodle peanut tamarind Thai stir fry
+Green Curry,Main Course,Thai,380,20,22,24,4,0,1,0,coconut milk Thai spicy fragrant
+Mango Sticky Rice,Dessert,Thai,380,5,72,10,3,1,0,1,mango coconut sweet Thai dessert
+Som Tum,Salad,Thai,140,4,22,4,4,1,1,0,papaya spicy sour Thai salad
+Satay,Snack,Thai,280,22,14,16,2,0,1,0,grilled skewer peanut sauce Thai
+Kung Pao Chicken,Main Course,Chinese,360,28,22,18,3,0,1,0,chicken peanut spicy Sichuan wok
+Dim Sum,Snack,Chinese,240,10,30,10,3,0,0,0,dumpling steamed Chinese yum cha
+Fried Rice,Main Course,Chinese,400,12,62,12,3,0,1,0,wok rice soy sauce quick Asian
+Chow Mein,Main Course,Chinese,380,12,56,12,4,1,1,0,noodle stir fry vegetable soy
+Mapo Tofu,Main Course,Chinese,280,14,14,18,3,1,1,0,tofu spicy Sichuan silken doubanjiang
+Hot and Sour Soup,Soup,Chinese,110,6,14,4,2,0,1,0,spicy sour vinegar Chinese soup
+Chicken Tikka,Snack,Indian,260,30,6,12,1,0,1,0,grilled marinated chicken starter
+Daal Tadka,Main Course,Indian,280,14,38,8,8,1,1,0,lentil tempered ghee cumin simple
+Paneer Lababdar,Main Course,Indian,360,18,20,22,3,1,1,0,cottage cheese rich onion tomato gravy
+Achari Paneer,Main Course,Indian,330,17,18,20,3,1,1,0,pickled spices cottage cheese tangy
+Baingan Bharta,Main Course,Indian,190,5,22,10,6,1,1,0,smoked eggplant mashed spicy roasted
+Sarson Ka Saag,Main Course,Indian,220,8,20,12,7,1,0,0,mustard greens Punjab winter makki roti
+Matar Paneer,Main Course,Indian,310,16,22,18,5,1,1,0,peas cottage cheese curry North Indian
+Kadai Paneer,Main Course,Indian,340,18,20,22,4,1,1,0,wok cooked paneer bell pepper spicy
+Shahi Paneer,Main Course,Indian,390,18,18,28,2,1,0,0,royal cream cashew cottage cheese rich
+Dum Aloo,Main Course,Indian,280,5,38,14,5,1,1,0,baby potato slow cooked spicy Kashmiri
+Puri Bhaji,Breakfast,Indian,380,8,54,16,5,1,1,0,fried bread potato curry breakfast
+Bread Upma,Breakfast,Indian,240,6,38,8,3,1,0,0,bread crumbles vegetable quick breakfast
+Vermicelli Upma,Breakfast,Indian,210,5,36,6,3,1,0,0,semiya vegetable quick light breakfast
+Corn Chaat,Snack,Indian,190,5,32,5,4,1,1,0,sweet corn spicy chaat lemon tangy
+Bhel Puri,Street Food,Indian,220,5,36,6,4,1,0,0,puffed rice chutney tangy Mumbai street
+Sev Puri,Street Food,Indian,240,5,36,8,3,1,0,0,crispy puri chutney sev Mumbai street
+Kachori,Snack,Indian,310,6,38,16,4,1,1,0,fried stuffed pastry spicy Rajasthani
+Churma,Dessert,Indian,420,6,64,18,4,1,0,1,wheat sweet ghee Rajasthani festive
+Malpua,Dessert,Indian,310,5,52,10,2,1,0,1,pancake syrup sweet festive North Indian
+Shrikhand,Dessert,Indian,240,8,40,6,0,1,0,1,strained yogurt sweet saffron Gujarati
+Falooda,Beverage,Indian,320,6,58,8,3,1,0,1,rose milk sweet vermicelli basil seeds
+Aam Panna,Beverage,Indian,90,1,22,0,1,1,0,0,raw mango cooler summer drink tangy
+Jaljeera,Beverage,Indian,40,1,8,0,1,1,1,0,cumin water digestive tangy refreshing
+Thandai,Beverage,Indian,220,5,34,8,2,1,0,1,milk nuts spiced Holi festival sweet
+Quinoa Salad,Salad,Healthy,280,10,38,10,6,1,0,0,superfood protein fiber healthy light
+Protein Smoothie,Beverage,Healthy,280,24,30,6,4,1,0,1,banana protein powder milk healthy gym
+Boiled Egg,Snack,Healthy,78,6,1,5,0,0,0,0,protein quick healthy simple snack
+Grilled Fish,Main Course,Healthy,220,36,0,8,0,0,0,0,lean protein omega healthy grilled
+Veggie Wrap,Fast Food,Healthy,320,10,48,10,6,1,0,0,tortilla vegetable healthy light lunch
+Chicken Sandwich,Fast Food,American,460,28,46,18,3,0,0,0,grilled chicken bread lettuce tomato
+Club Sandwich,Fast Food,American,480,24,46,22,4,0,0,0,multi layer chicken egg bread toast
+French Fries,Snack,American,380,4,48,20,4,1,0,0,potato fried crispy salted fast food
+Coleslaw,Side Dish,American,180,2,20,10,3,1,0,0,cabbage carrot creamy side salad
+Pancakes,Breakfast,American,350,8,56,12,2,1,0,1,fluffy sweet maple syrup breakfast
+Waffles,Breakfast,American,380,8,56,16,2,1,0,1,crispy sweet breakfast maple syrup
+Blueberry Muffin,Snack,American,380,5,56,16,2,1,0,1,baked sweet berry breakfast snack
+Cheesecake,Dessert,American,420,7,46,24,1,0,0,1,cream cheese sweet rich dense dessert
+Brownie,Dessert,American,380,5,52,20,3,1,0,1,chocolate fudgy dense sweet baked
+Shakshuka,Breakfast,Mediterranean,280,14,18,16,4,0,1,0,egg tomato spicy Middle Eastern skillet
+Hummus,Snack,Mediterranean,170,7,18,9,5,1,0,0,chickpea tahini dip healthy Mediterranean
+Falafel,Snack,Mediterranean,340,14,36,18,8,1,1,0,chickpea fried herb Mediterranean wrap
+Tabbouleh,Salad,Mediterranean,160,4,22,8,5,1,0,0,parsley bulgur tomato lemon fresh
+Pita Bread,Snack,Mediterranean,160,5,32,1,2,1,0,0,flatbread soft Mediterranean versatile
+Baba Ganoush,Snack,Mediterranean,130,3,16,7,4,1,0,0,eggplant tahini smoky dip Mediterranean
+Croissant,Breakfast,French,340,6,38,18,2,1,0,0,buttery flaky pastry French breakfast
+Crepe,Breakfast,French,180,5,26,7,1,1,0,1,thin pancake French sweet versatile
+Quiche,Main Course,French,340,12,26,22,2,0,0,0,egg custard pastry French savory
+Onion Soup,Soup,French,180,7,22,8,3,1,0,0,caramelized onion broth cheese French
+Beef Steak,Main Course,American,480,42,0,32,0,0,0,0,grilled beef protein rich juicy
+Mushroom Soup,Soup,Continental,160,5,18,8,3,1,0,0,creamy mushroom comfort soup warm
+Corn Soup,Soup,Chinese,140,4,24,4,3,1,0,0,sweet corn egg drop Chinese soup
+Lentil Soup,Soup,Mediterranean,200,12,30,4,8,1,1,0,red lentil healthy protein fiber soup

@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FoodAI – Smart Food Recommender</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0f0f11; --surface: #1a1a1f; --card: #22222a; --border: #2e2e38;
+      --accent: #f97316; --accent2: #fb923c; --text: #f1f0ef; --muted: #9898a6;
+      --green: #22c55e; --red: #ef4444; --radius: 14px;
+    }
+    body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; min-height: 100vh; }
+
+    .hero { background: linear-gradient(135deg, #1a0a00 0%, #0f0f11 60%); border-bottom: 1px solid var(--border); padding: 48px 24px 40px; text-align: center; }
+    .hero-badge { display: inline-block; background: rgba(249,115,22,0.15); border: 1px solid rgba(249,115,22,0.3); color: var(--accent); font-size: 12px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; padding: 4px 14px; border-radius: 999px; margin-bottom: 16px; }
+    .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 5vw, 3.4rem); color: var(--text); line-height: 1.15; margin-bottom: 12px; }
+    .hero h1 span { color: var(--accent); }
+    .hero p { color: var(--muted); font-size: 15px; max-width: 480px; margin: 0 auto; line-height: 1.6; }
+    .hero-stats { display: flex; justify-content: center; gap: 32px; margin-top: 24px; }
+    .stat { text-align: center; }
+    .stat-val { font-size: 22px; font-weight: 700; color: var(--accent); }
+    .stat-label { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    .container { max-width: 1100px; margin: 0 auto; padding: 40px 24px 28px; display: grid; grid-template-columns: 320px 1fr; gap: 28px; align-items: start; }
+    @media (max-width: 768px) { .container { grid-template-columns: 1fr; } }
+
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; position: sticky; top: 24px; }
+    .panel h2 { font-size: 14px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); margin-bottom: 20px; }
+
+    .field { margin-bottom: 18px; }
+    .field label { display: block; font-size: 13px; font-weight: 500; color: var(--muted); margin-bottom: 7px; }
+    .field input, .field select { width: 100%; background: var(--card); border: 1px solid var(--border); border-radius: 8px; color: var(--text); font-family: 'Inter', sans-serif; font-size: 14px; padding: 10px 12px; outline: none; transition: border-color .2s; }
+    .field input:focus, .field select:focus { border-color: var(--accent); }
+    .field select option { background: var(--card); }
+
+    .toggles { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .toggle-btn { background: var(--card); border: 1px solid var(--border); border-radius: 999px; color: var(--muted); cursor: pointer; font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 500; padding: 6px 14px; transition: all .2s; user-select: none; }
+    .toggle-btn.active { background: rgba(249,115,22,0.15); border-color: var(--accent); color: var(--accent); }
+
+    .btn-primary { width: 100%; background: var(--accent); border: none; border-radius: 10px; color: #fff; cursor: pointer; font-family: 'Inter', sans-serif; font-size: 15px; font-weight: 600; padding: 13px; transition: background .2s, transform .1s; }
+    .btn-primary:hover { background: var(--accent2); }
+    .btn-primary:active { transform: scale(0.98); }
+    .divider { border: none; border-top: 1px solid var(--border); margin: 20px 0; }
+    .similar-label { font-size: 13px; font-weight: 500; color: var(--muted); margin-bottom: 7px; }
+    .similar-select { width: 100%; background: var(--card); border: 1px solid var(--border); border-radius: 8px; color: var(--text); font-size: 13px; padding: 9px 12px; outline: none; margin-bottom: 10px; }
+    .btn-secondary { width: 100%; background: transparent; border: 1px solid var(--border); border-radius: 10px; color: var(--text); cursor: pointer; font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 500; padding: 11px; transition: border-color .2s, color .2s; }
+    .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+
+    .results-area h2 { font-size: 18px; font-weight: 600; color: var(--text); margin-bottom: 20px; }
+    .results-area h2 span { color: var(--accent); }
+    .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+
+    .food-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; transition: border-color .2s, transform .2s; }
+    .food-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .card-top { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+    .card-emoji { font-size: 28px; width: 46px; height: 46px; display: flex; align-items: center; justify-content: center; background: var(--card); border-radius: 10px; flex-shrink: 0; }
+    .card-name { font-size: 15px; font-weight: 600; color: var(--text); line-height: 1.3; }
+    .card-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .card-badges { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 14px; }
+    .badge { font-size: 11px; font-weight: 500; padding: 3px 8px; border-radius: 999px; border: 1px solid; }
+    .badge-veg   { color: var(--green); border-color: rgba(34,197,94,.3);  background: rgba(34,197,94,.08); }
+    .badge-nveg  { color: var(--red);   border-color: rgba(239,68,68,.3);  background: rgba(239,68,68,.08); }
+    .badge-spicy { color: #f97316;      border-color: rgba(249,115,22,.3); background: rgba(249,115,22,.08); }
+    .badge-sweet { color: #a78bfa;      border-color: rgba(167,139,250,.3);background: rgba(167,139,250,.08);}
+    .macro-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .macro { background: var(--card); border-radius: 8px; padding: 8px 4px; text-align: center; }
+    .macro-val { font-size: 14px; font-weight: 600; color: var(--text); }
+    .macro-label { font-size: 10px; color: var(--muted); margin-top: 2px; }
+
+    .empty-state, .loading-state { text-align: center; padding: 60px 20px; color: var(--muted); }
+    .empty-state .icon { font-size: 48px; margin-bottom: 16px; }
+    .empty-state p { font-size: 14px; line-height: 1.6; }
+    .spinner { width: 36px; height: 36px; border: 3px solid var(--border); border-top-color: var(--accent); border-radius: 50%; animation: spin .7s linear infinite; margin: 0 auto 16px; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ADD FOOD SECTION */
+    .add-section { max-width: 1100px; margin: 0 auto 60px; padding: 0 24px; }
+    .add-panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+    .add-header { display: flex; align-items: center; justify-content: space-between; padding: 18px 24px; cursor: pointer; user-select: none; }
+    .add-header h3 { font-size: 15px; font-weight: 600; color: var(--text); display: flex; align-items: center; gap: 8px; }
+    .add-header .chevron { color: var(--muted); font-size: 18px; transition: transform .3s; }
+    .add-header.open .chevron { transform: rotate(180deg); }
+    .add-body { display: none; padding: 24px; border-top: 1px solid var(--border); }
+    .add-body.open { display: block; }
+    .add-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 14px; margin-bottom: 16px; }
+    .add-grid .field { margin-bottom: 0; }
+    .add-tags { margin-bottom: 16px; }
+    .add-flags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .toast { display: none; padding: 12px 16px; border-radius: 8px; font-size: 13px; font-weight: 500; margin-bottom: 14px; }
+    .toast.success { background: rgba(34,197,94,.12); border: 1px solid rgba(34,197,94,.3); color: var(--green); display: block; }
+    .toast.error   { background: rgba(239,68,68,.12);  border: 1px solid rgba(239,68,68,.3);  color: var(--red);   display: block; }
+  </style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-badge">✦ AI-Powered</div>
+  <h1>Find Your Perfect <span>Food Match</span></h1>
+  <p>Personalized recommendations powered by content-based filtering and cosine similarity.</p>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-val" id="total-count">145</div><div class="stat-label">Food Items</div></div>
+    <div class="stat"><div class="stat-val">8+</div><div class="stat-label">Cuisines</div></div>
+    <div class="stat"><div class="stat-val">TF-IDF</div><div class="stat-label">Algorithm</div></div>
+  </div>
+</div>
+
+<div class="container">
+  <!-- FILTER PANEL -->
+  <aside class="panel">
+    <h2>Your Preferences</h2>
+    <div class="field">
+      <label>Search keyword</label>
+      <input type="text" id="keyword" placeholder="e.g. creamy, protein, light…"/>
+    </div>
+    <div class="field">
+      <label>Cuisine</label>
+      <select id="cuisine">
+        {% for c in cuisines %}<option value="{{ c }}">{{ c }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="field">
+      <label>Category</label>
+      <select id="category">
+        {% for c in categories %}<option value="{{ c }}">{{ c }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="field">
+      <label>Max Calories</label>
+      <input type="number" id="max_calories" placeholder="e.g. 400" min="50" max="1200"/>
+    </div>
+    <label style="font-size:13px;font-weight:500;color:var(--muted);display:block;margin-bottom:8px;">Dietary & Taste</label>
+    <div class="toggles">
+      <button class="toggle-btn" data-key="veg">🌿 Vegetarian</button>
+      <button class="toggle-btn" data-key="spicy">🌶️ Spicy</button>
+      <button class="toggle-btn" data-key="sweet">🍬 Sweet</button>
+    </div>
+    <button class="btn-primary" onclick="getRecommendations()">Get Recommendations →</button>
+    <hr class="divider"/>
+    <p class="similar-label">Find similar to…</p>
+    <select class="similar-select" id="similar_food">
+      {% for f in foods %}<option value="{{ f }}">{{ f }}</option>{% endfor %}
+    </select>
+    <button class="btn-secondary" onclick="getSimilar()">Find Similar Dishes</button>
+  </aside>
+
+  <!-- RESULTS -->
+  <main class="results-area">
+    <h2 id="results-title">Your <span>Recommendations</span></h2>
+    <div id="results-container">
+      <div class="empty-state">
+        <div class="icon">🍽️</div>
+        <p>Set your preferences and click <strong>Get Recommendations</strong><br>to discover personalized food matches.</p>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- ADD YOUR FOOD SECTION -->
+<div class="add-section">
+  <div class="add-panel">
+    <div class="add-header" id="add-header" onclick="toggleAddPanel()">
+      <h3>➕ Add Your Own Food to the Dataset</h3>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="add-body" id="add-body">
+      <div id="add-toast" class="toast"></div>
+      <div class="add-grid">
+        <div class="field"><label>Food Name *</label><input type="text" id="a-name" placeholder="e.g. Pesto Pasta"/></div>
+        <div class="field">
+          <label>Category *</label>
+          <select id="a-category">
+            {% for c in categories %}{% if c != 'Any' %}<option>{{ c }}</option>{% endif %}{% endfor %}
+          </select>
+        </div>
+        <div class="field">
+          <label>Cuisine *</label>
+          <select id="a-cuisine">
+            {% for c in cuisines %}{% if c != 'Any' %}<option>{{ c }}</option>{% endif %}{% endfor %}
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="field"><label>Calories (kcal) *</label><input type="number" id="a-calories" placeholder="e.g. 350" min="0" max="2000"/></div>
+        <div class="field"><label>Protein (g)</label><input type="number" id="a-protein" placeholder="0" min="0"/></div>
+        <div class="field"><label>Carbs (g)</label><input type="number" id="a-carbs" placeholder="0" min="0"/></div>
+        <div class="field"><label>Fat (g)</label><input type="number" id="a-fat" placeholder="0" min="0"/></div>
+        <div class="field"><label>Fiber (g)</label><input type="number" id="a-fiber" placeholder="0" min="0"/></div>
+      </div>
+      <div class="add-tags">
+        <div class="field" style="margin-bottom:0">
+          <label>Tags (space-separated keywords)</label>
+          <input type="text" id="a-tags" placeholder="e.g. creamy rich comfort pasta"/>
+        </div>
+      </div>
+      <label style="font-size:13px;font-weight:500;color:var(--muted);display:block;margin-bottom:8px;">Properties</label>
+      <div class="add-flags">
+        <button class="toggle-btn" data-akey="veg">🌿 Vegetarian</button>
+        <button class="toggle-btn" data-akey="spicy">🌶️ Spicy</button>
+        <button class="toggle-btn" data-akey="sweet">🍬 Sweet</button>
+      </div>
+      <button class="btn-primary" style="max-width:220px" onclick="addFood()">Add to Dataset</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const toggleState = { veg: false, spicy: false, sweet: false };
+  const addState    = { veg: false, spicy: false, sweet: false };
+
+  document.querySelectorAll('.toggle-btn[data-key]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const key = btn.dataset.key;
+      toggleState[key] = !toggleState[key];
+      btn.classList.toggle('active', toggleState[key]);
+    });
+  });
+  document.querySelectorAll('.toggle-btn[data-akey]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const key = btn.dataset.akey;
+      addState[key] = !addState[key];
+      btn.classList.toggle('active', addState[key]);
+    });
+  });
+
+  function toggleAddPanel() {
+    const header = document.getElementById('add-header');
+    const body   = document.getElementById('add-body');
+    header.classList.toggle('open');
+    body.classList.toggle('open');
+  }
+
+  function showLoading() {
+    document.getElementById('results-container').innerHTML = `<div class="loading-state"><div class="spinner"></div><p>Finding your best matches…</p></div>`;
+  }
+
+  function renderCards(results, title) {
+    document.getElementById('results-title').innerHTML = title;
+    const container = document.getElementById('results-container');
+    if (!results.length) {
+      container.innerHTML = `<div class="empty-state"><div class="icon">😕</div><p>No matches found. Try relaxing your filters.</p></div>`;
+      return;
+    }
+    container.innerHTML = `<div class="cards-grid">${results.map(cardHTML).join('')}</div>`;
+  }
+
+  function cardHTML(f) {
+    const badges = [
+      f.veg   ? `<span class="badge badge-veg">Veg</span>`      : `<span class="badge badge-nveg">Non-Veg</span>`,
+      f.spicy ? `<span class="badge badge-spicy">🌶 Spicy</span>` : '',
+      f.sweet ? `<span class="badge badge-sweet">🍬 Sweet</span>` : '',
+    ].join('');
+    return `
+    <div class="food-card">
+      <div class="card-top">
+        <div class="card-emoji">${f.emoji}</div>
+        <div><div class="card-name">${f.name}</div><div class="card-sub">${f.cuisine} · ${f.category}</div></div>
+      </div>
+      <div class="card-badges">${badges}</div>
+      <div class="macro-grid">
+        <div class="macro"><div class="macro-val">${f.calories}</div><div class="macro-label">kcal</div></div>
+        <div class="macro"><div class="macro-val">${f.protein}g</div><div class="macro-label">Protein</div></div>
+        <div class="macro"><div class="macro-val">${f.carbs}g</div><div class="macro-label">Carbs</div></div>
+        <div class="macro"><div class="macro-val">${f.fat}g</div><div class="macro-label">Fat</div></div>
+      </div>
+    </div>`;
+  }
+
+  async function getRecommendations() {
+    showLoading();
+    const payload = {
+      keyword: document.getElementById('keyword').value,
+      cuisine: document.getElementById('cuisine').value,
+      category: document.getElementById('category').value,
+      max_calories: document.getElementById('max_calories').value || null,
+      veg: toggleState.veg, spicy: toggleState.spicy, sweet: toggleState.sweet,
+    };
+    const res  = await fetch('/recommend', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(payload) });
+    const data = await res.json();
+    renderCards(data.results, `Your <span>Recommendations</span>`);
+  }
+
+  async function getSimilar() {
+    showLoading();
+    const food = document.getElementById('similar_food').value;
+    const res  = await fetch('/similar', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ food_name: food }) });
+    const data = await res.json();
+    renderCards(data.results, `Similar to <span>${food}</span>`);
+  }
+
+  async function addFood() {
+    const toast = document.getElementById('add-toast');
+    toast.className = 'toast';
+    toast.textContent = '';
+
+    const name = document.getElementById('a-name').value.trim();
+    const calories = document.getElementById('a-calories').value;
+    if (!name || !calories) {
+      toast.textContent = '⚠️ Food name and calories are required.';
+      toast.className = 'toast error';
+      return;
+    }
+
+    const payload = {
+      name, calories: parseInt(calories),
+      category:  document.getElementById('a-category').value,
+      cuisine:   document.getElementById('a-cuisine').value,
+      protein:   parseInt(document.getElementById('a-protein').value) || 0,
+      carbs:     parseInt(document.getElementById('a-carbs').value)   || 0,
+      fat:       parseInt(document.getElementById('a-fat').value)     || 0,
+      fiber:     parseInt(document.getElementById('a-fiber').value)   || 0,
+      tags:      document.getElementById('a-tags').value || name.toLowerCase(),
+      veg:       addState.veg ? 1 : 0,
+      spicy:     addState.spicy ? 1 : 0,
+      sweet:     addState.sweet ? 1 : 0,
+    };
+
+    const res  = await fetch('/add-food', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(payload) });
+    const data = await res.json();
+    if (res.ok) {
+      toast.textContent = `✅ ${data.message} Dataset now has ${data.total} items.`;
+      toast.className = 'toast success';
+      document.getElementById('total-count').textContent = data.total;
+      document.getElementById('a-name').value = '';
+      document.getElementById('a-calories').value = '';
+      document.getElementById('a-tags').value = '';
+    } else {
+      toast.textContent = `❌ ${data.error}`;
+      toast.className = 'toast error';
+    }
+  }
+</script>
+</body>
+</html>
